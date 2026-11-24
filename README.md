@@ -54,7 +54,7 @@ Then access:
 
 - **v0.1 (Demo Release):** Core microservices (IAM, Gateway, Billing), basic UI auth flows, tenant lifecycle, Stripe integration
 - **v0.2 (Administration & Self-Service):** Platform admin UI, audit service, tenant self-service billing, announcements, in-app notifications, token exchange, avatar uploads, refunds API, WebSocket integration, Grafana dashboards
-- **v0.3 (Plan Feature Access Control, i18n & Per-Seat Pricing):** Plan-based feature access control, Bulgarian (bg-BG) i18n translations, Spring Boot 4.1 upgrade, tenant user stats, read-only plan catalog, enterprise UI themes, E2E test improvements, SaaS landing kit plan selector, per-seat pricing
+- **v0.3 (Plan Feature Access Control, i18n & Per-Seat Pricing):** Plan-based feature access control, Bulgarian (bg-BG) i18n translations, Spring Boot 4.2 upgrade, tenant user stats, read-only plan catalog, enterprise UI themes, E2E test improvements, SaaS landing kit plan selector, per-seat pricing
 - **v0.4 (Identity Federation, Enterprise SSO & Multi-Gateway Billing):** OAuth2/OIDC social login, tenant-scoped enterprise SSO, account linking / unlinking, admin linked-identity remediation, Lemon Squeezy adapter, `@ConditionalOnGateway` wiring, gateway-neutral plan catalog config, `gateway_type` schema columns
 - **v0.5 (AI Chat Integration) — complete:** Spring AI 2.0 + Ollama integration (`foundation-ai-chat-service`), chat session and message persistence (system schema), configurable prompt engineering via `iqkv.ai.*`, JWKS JWT validation, gateway route with 180s timeout, `platform-ai-chat` addon in Tenant App, `platform-ai-chat-sessions` read-only admin addon in Platform Admin
 
@@ -110,7 +110,7 @@ For detailed feature breakdowns, see:
 
 ### Backend
 
-- Java 25, Spring Boot 4.1, Spring AI 2.0 (Ollama), MyBatis 3.x, PostgreSQL 17
+- Java 25, Spring Boot 4.2, Spring AI 2.0 (Ollama), MyBatis 3.x, PostgreSQL 17
 - RabbitMQ (async event bus), Liquibase (migrations), Micrometer (metrics)
 
 ### Frontend

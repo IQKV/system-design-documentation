@@ -9,7 +9,7 @@
 ## Platform Overview
 
 **Services:** 5 core microservices + 3 frontend applications + 2 shared libraries
-**Tech stack:** Java 25 / Spring Boot 4.1 · React 19 · TypeScript 6 · PostgreSQL 17 · RabbitMQ · MinIO · Redis
+**Tech stack:** Java 25 / Spring Boot 4.2 · React 19 · TypeScript 6 · PostgreSQL 17 · RabbitMQ · MinIO · Redis
 **Live demo:** [iqkv.site](https://iqkv.site) · Tenant app: [app.iqkv.site](https://app.iqkv.site) · Admin: [admin.iqkv.site](https://admin.iqkv.site) · API docs: [api.iqkv.site/swagger-ui.html](https://api.iqkv.site/swagger-ui.html)
 
 ---
@@ -18,7 +18,7 @@
 
 ### IAM Service (`foundation-iam-service`)
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · JJWT 0.13 RS256 · ShedLock 7.x · Spring WebSocket/STOMP · MinIO S3 · Thymeleaf · Micrometer + Prometheus · Redis
+**Tech stack:** Java 25 / Spring Boot 4.2 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · JJWT 0.13 RS256 · ShedLock 7.x · Spring WebSocket/STOMP · MinIO S3 · Thymeleaf · Micrometer + Prometheus · Redis
 
 #### Authentication & Token Management
 
@@ -169,7 +169,7 @@
 
 ### Gateway Service (`foundation-gateway-service`)
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · Spring Cloud Gateway (WebFlux) · Spring Security OAuth2 Resource Server · Micrometer + Prometheus
+**Tech stack:** Java 25 / Spring Boot 4.2 · Spring Cloud Gateway (WebFlux) · Spring Security OAuth2 Resource Server · Micrometer + Prometheus
 
 #### Filter Chain
 
@@ -229,7 +229,7 @@ Prometheus metrics at `/actuator/prometheus`. Aggregated Swagger UI at `/swagger
 
 ### Billing Service (`foundation-billing-service`)
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · Stripe Java SDK · Lemon Squeezy API · ShedLock 7.x · Micrometer + Prometheus
+**Tech stack:** Java 25 / Spring Boot 4.2 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · Stripe Java SDK · Lemon Squeezy API · ShedLock 7.x · Micrometer + Prometheus
 
 #### Multi-Gateway Support
 
@@ -353,7 +353,7 @@ Custom metrics: `billing_revenue_total`, `billing_payments_total`, `billing_subs
 
 ### Audit Service (`foundation-audit-service`)
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · Micrometer + Prometheus
+**Tech stack:** Java 25 / Spring Boot 4.2 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · Micrometer + Prometheus
 
 #### Core Capabilities
 
@@ -385,7 +385,7 @@ Custom metrics: `audit.event.consumption` (by type and source), `audit.persisten
 
 ### CMS Service (`foundation-cms-service`)
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · Micrometer + Prometheus
+**Tech stack:** Java 25 / Spring Boot 4.2 · MyBatis 3.x · PostgreSQL 17 · Liquibase · RabbitMQ · Micrometer + Prometheus
 
 #### Core Capabilities
 
@@ -415,7 +415,7 @@ Custom metrics: `cms_pages_total`, `cms_pages_published_total`, `cms_events_publ
 
 ### `foundation-tenancy`
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · Liquibase · MyBatis
+**Tech stack:** Java 25 / Spring Boot 4.2 · Liquibase · MyBatis
 
 #### Core Capabilities
 
@@ -428,7 +428,7 @@ Custom metrics: `cms_pages_total`, `cms_pages_published_total`, `cms_events_publ
 
 ### `foundation-entitlement-plan-resolver-mvc`
 
-**Tech stack:** Java 25 / Spring Boot 4.1 · Spring Web
+**Tech stack:** Java 25 / Spring Boot 4.2 · Spring Web
 
 #### Core Capabilities
 

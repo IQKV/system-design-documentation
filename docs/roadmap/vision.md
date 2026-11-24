@@ -126,7 +126,7 @@ Goal: Implement fine-grained plan-based feature access control and add internati
 
 **Other Enhancements**
 
-- [x] Spring Boot 4.1 upgrade across all services
+- [x] Spring Boot 4.2 upgrade across all services
 - [x] Common Spring Web exception handlers
 - [x] Tenant user stats endpoints (platform admin, owner/admin dashboard)
 - [x] Advanced analytics plan feature gate

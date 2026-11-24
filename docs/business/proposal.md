@@ -269,7 +269,7 @@ Works for both multi-customer SaaS platforms and single-tenant enterprise deploy
 
 ### Technology Stack
 
-- **Backend**: Java 25, Spring Boot 4.1, Spring AI 2.0 (Ollama), MyBatis 3.x, PostgreSQL 17, Liquibase, RabbitMQ, MinIO, Redis, ShedLock
+- **Backend**: Java 25, Spring Boot 4.2, Spring AI 2.0 (Ollama), MyBatis 3.x, PostgreSQL 17, Liquibase, RabbitMQ, MinIO, Redis, ShedLock
 - **Frontend**: React 19, TypeScript 6, Mantine UI 9, TanStack Router + Query, Vite 8 + SWC, Zustand, Lingui 6, Zod, Vitest, Playwright, Astro, Tailwind CSS, shadcn/ui, VitePress, env-driven UI addons
 - **Infrastructure**: Kubernetes, Helm, Docker, Nginx, Drone CI, Nexus, SonarQube, Ollama (LLM inference)
 - **Security**: JJWT 0.13 (RS256), Spring Security OAuth2 Resource Server / Client, BCrypt strength 12

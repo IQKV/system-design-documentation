@@ -116,7 +116,7 @@ For details on the hybrid architecture, NanoID resolution, and bootstrapping, se
 
 **Events Published:** `tenant.created`, `tenant.provisioned`, `tenant.suspended`, `tenant.deleted`, `tenant.provisioning_failed`, `user.created`, `user.updated`, `user.invited`, `user.removed`, `user.deleted`, `announcement.publish`, `notification.iam.email`
 
-**Tech Stack:** Java 25, Spring Boot 4.1, MyBatis 3.x, PostgreSQL 17, Liquibase, RabbitMQ, JJWT 0.13 (RS256), ShedLock 7.x, Spring WebSocket/STOMP, MinIO S3, Thymeleaf (email templates), Micrometer + Prometheus
+**Tech Stack:** Java 25, Spring Boot 4.2, MyBatis 3.x, PostgreSQL 17, Liquibase, RabbitMQ, JJWT 0.13 (RS256), ShedLock 7.x, Spring WebSocket/STOMP, MinIO S3, Thymeleaf (email templates), Micrometer + Prometheus
 
 ---
 
@@ -170,7 +170,7 @@ For details on the hybrid architecture, NanoID resolution, and bootstrapping, se
 
 **Events Published:** `api.request.metered` (planned)
 
-**Tech Stack:** Java 25, Spring Boot 4.1, Spring Cloud Gateway, Spring Security OAuth2 Resource Server, WebFlux, Micrometer + Prometheus
+**Tech Stack:** Java 25, Spring Boot 4.2, Spring Cloud Gateway, Spring Security OAuth2 Resource Server, WebFlux, Micrometer + Prometheus
 
 ---
 
@@ -235,7 +235,7 @@ iqkv:
 
 **Events Published:** `subscription.created`, `subscription.updated`, `subscription.cancelled`, `invoice.created`, `invoice.finalized`, `invoice.paid`, `invoice.updated`, `payment.failed`, `refund.created`, `notification.billing.email`
 
-**Tech Stack:** Java 25, Spring Boot 4.1, MyBatis 3.x, PostgreSQL 17, Stripe Java SDK, Spring RestClient (Lemon Squeezy), RabbitMQ, ShedLock 7.x, Thymeleaf (email templates)
+**Tech Stack:** Java 25, Spring Boot 4.2, MyBatis 3.x, PostgreSQL 17, Stripe Java SDK, Spring RestClient (Lemon Squeezy), RabbitMQ, ShedLock 7.x, Thymeleaf (email templates)
 
 ---
 
@@ -260,7 +260,7 @@ iqkv:
 
 **Events Consumed:** `user.#`, `tenant.#`, `subscription.#`, `invoice.#`, `audit.#`
 
-**Tech Stack:** Java 25, Spring Boot 4.1, MyBatis 3.x, PostgreSQL 17, RabbitMQ, Liquibase
+**Tech Stack:** Java 25, Spring Boot 4.2, MyBatis 3.x, PostgreSQL 17, RabbitMQ, Liquibase
 
 ### CMS Service
 
@@ -311,7 +311,7 @@ iqkv:
 
 **REST (base `/api/v1/aichat`):** user chat + sessions; admin `GET /admin/sessions`; public `/ping`
 
-**Tech Stack:** Java 25, Spring Boot 4.1, Spring AI 2.0 (Ollama), MyBatis 3.x, PostgreSQL 17, Liquibase, Micrometer
+**Tech Stack:** Java 25, Spring Boot 4.2, Spring AI 2.0 (Ollama), MyBatis 3.x, PostgreSQL 17, Liquibase, Micrometer
 
 **UI integration:** Tenant App addon `platform-ai-chat`; Platform Admin addon `platform-ai-chat-sessions` (read-only oversight). See [v0.5 implementation summary](../roadmap/18-implemented-ai-chat-integration.md).
 
