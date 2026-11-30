@@ -283,3 +283,29 @@ Goal: ship a production-shaped LLM microservice (Spring AI 2.0 + Ollama) with se
 - [ ] Tenant-schema isolation for chat history
 - [ ] Plan-feature gating for AI Chat
 - [ ] Admin session mutations; audit events per chat turn
+
+---
+
+## v0.6 — Teams & Platform Health Notes (COMPLETED)
+
+Goal: add lightweight team collaboration within the platform workspace and give operators an internal note-pad for incident and maintenance tracking.
+
+### Teams
+
+- [x] `public.teams` + `team_members` + `team_invitations` schema (system-level tables, not tenant-scoped)
+- [x] Team CRUD — `POST/GET/PATCH /api/v1/teams` and `GET/PATCH /api/v1/teams/{teamId}`
+- [x] Team member management — `GET/PATCH/DELETE /api/v1/teams/{teamId}/members/{userId}`; last-`OWNER` guard enforced
+- [x] Team invitation flow — `POST/GET/DELETE /api/v1/teams/{teamId}/invitations`; `GET/POST /api/v1/team-invitations/{token}/accept`; ShedLock-guarded reaper marks stale tokens `EXPIRED`
+- [x] `team_ids` JWT claim — access tokens issued for the `platform` tenant embed active team UUIDs; downstream services (e.g. CMS, catalog) use this for team-scoped visibility without a cross-service call
+- [x] One `PENDING` invite per `(team, email)` enforced by partial unique index
+- [x] Roles: `OWNER` (full control, last-owner protected) · `ADMIN` (manage members and invitations) · `MEMBER` (read access)
+- [x] `ADMIN` cannot promote to `OWNER`; promotes to `MEMBER` or `ADMIN` only
+
+### Platform Health Notes
+
+- [x] `public.platform_health_notes` table (system-level, operator-only — never tenant-visible)
+- [x] CRUD API — `GET/POST/PUT/PATCH/DELETE /api/v1/iam/admin/platform-notes` (`PLATFORM_ADMIN` only)
+- [x] Count and paginated list with filters: free-text search, `severity` (`INFO`/`WARNING`/`CRITICAL`), `status` (`OPEN`/`RESOLVED`/`ARCHIVED`)
+- [x] Status lifecycle: `OPEN` → `RESOLVED` or `ARCHIVED`; `ARCHIVED` preferred over delete for audit retention
+- [x] Sort by `title`, `severity`, `status`, `createdAt`, `updatedAt`
+- [x] Serves as the reference backend for the `platform-health-notes` Platform Admin UI addon
