@@ -154,7 +154,7 @@ Items deferred until the core platform is fully manageable:
 - SSO / SAML adapter (extension, not core)
 - Rate limiting (per-tenant and per-user, at Gateway)
 - Tenant resolution by subdomain
-- Usage-based metered billing (`METERED` pricing model; per-seat flat pricing is complete)
+- Usage-based metered billing (`METERED` pricing model; per-seat flat pricing is complete) — see [Resource Consumption Metering proposal](20-proposal-resource-consumption-metering.md)
 - [x] IAM per-seat enforcement — enforce purchased `seatCount` (not just plan `maxUsers`) at invite-accept and signup; added `purchased_seat_count` column on tenants, updated `SubscriptionEvent` and `SubscriptionEventConsumer` to propagate and cache `seatCount` alongside `planCode`
 - Multi-region support
 - Managed hosting offering
