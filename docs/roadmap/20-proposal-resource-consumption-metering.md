@@ -8,8 +8,8 @@ top of it — and, later, bill for it.
 
 The layer must:
 
-- Know nothing about any specific domain. It stores *labeled, typed values* against a *metric key*
-  and a *subject* — never "catalog", "blog" or "venues".
+- Know nothing about any specific domain. It stores _labeled, typed values_ against a _metric key_
+  and a _subject_ — never "catalog", "blog" or "venues".
 - Accept contributions from any microservice (catalog, blog, cms, webstore, ai-chat, …) through one
   neutral contract.
 - Serve four read consumers from the same truth: **UI dashboards/graphs**, **quota/feature gates**,
@@ -18,19 +18,19 @@ The layer must:
   the UI read from it. No domain service ever calls billing, and billing knows no domain.
 
 Non-goal for this proposal: changing the current gateway/plan catalog. `METERED` billing reporting
-is a *downstream consumer* of this layer, not its definition.
+is a _downstream consumer_ of this layer, not its definition.
 
 ## Background — what exists today
 
-| Building block | Where | What's missing |
-| --- | --- | --- |
-| Metered pricing *scaffolding* | `PlanMeteringConfig` (`metricName`, `aggregationType` SUM/LAST/MAX/PER_SEAT, `externalMeterId`), `ReportUsageCommand`, `PaymentGatewayPort.reportUsage` | It is a **sink with no source**. Recorded as deferred (`METERED`). |
-| Static quotas | `PlanEntitlement` (`maxUsers`, `maxProjects`) + `PlanFeatureRegistry`, enforced at write time in IAM | Enforces *limits* (`maxUsers`/`maxProjects` only), never measures *consumption*, and has no typed metered allowance. |
-| Event bus | `iqkv.events` topic exchange | — |
-| Domain usage signal | `VenueAssetUploadedEvent` (catalog, `AFTER_COMMIT`, carries `tenantKey`); venue assets persist `size_bytes` | Only one publisher; no delete/level events; nobody aggregates. |
-| Passive-consumer precedent | `foundation-audit-service` — owns its DB, binds `iqkv.events`, zero domain changes | Pattern to copy. |
-| Subject resolution | `MultiTenantSubscriptionSubjectResolver` (billing) — TENANT vs USER scoping | Reuse for subjects. |
-| Upload path | Presigned client → MinIO/S3; the app is **not** in the data path | Bytes must come from the asset record or a storage listing. |
+| Building block                | Where                                                                                                                                                   | What's missing                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Metered pricing _scaffolding_ | `PlanMeteringConfig` (`metricName`, `aggregationType` SUM/LAST/MAX/PER_SEAT, `externalMeterId`), `ReportUsageCommand`, `PaymentGatewayPort.reportUsage` | It is a **sink with no source**. Recorded as deferred (`METERED`).                                                   |
+| Static quotas                 | `PlanEntitlement` (`maxUsers`, `maxProjects`) + `PlanFeatureRegistry`, enforced at write time in IAM                                                    | Enforces _limits_ (`maxUsers`/`maxProjects` only), never measures _consumption_, and has no typed metered allowance. |
+| Event bus                     | `iqkv.events` topic exchange                                                                                                                            | —                                                                                                                    |
+| Domain usage signal           | `VenueAssetUploadedEvent` (catalog, `AFTER_COMMIT`, carries `tenantKey`); venue assets persist `size_bytes`                                             | Only one publisher; no delete/level events; nobody aggregates.                                                       |
+| Passive-consumer precedent    | `foundation-audit-service` — owns its DB, binds `iqkv.events`, zero domain changes                                                                      | Pattern to copy.                                                                                                     |
+| Subject resolution            | `MultiTenantSubscriptionSubjectResolver` (billing) — TENANT vs USER scoping                                                                             | Reuse for subjects.                                                                                                  |
+| Upload path                   | Presigned client → MinIO/S3; the app is **not** in the data path                                                                                        | Bytes must come from the asset record or a storage listing.                                                          |
 
 **The gap:** the platform has no store of "how much each subject has consumed", no reconciliation,
 and no neutral way for a domain to contribute a metric.
@@ -38,7 +38,7 @@ and no neutral way for a domain to contribute a metric.
 ## Design principles
 
 1. **Domain-agnostic core.** The store knows `subject`, `metric`, `unit`, `kind` — nothing else.
-2. **Registered, not free-form.** Producers declare a *metric definition* once; values are pushed
+2. **Registered, not free-form.** Producers declare a _metric definition_ once; values are pushed
    against it. Generic enough for any service, typed enough for stable UI schemas and reliable gates.
 3. **Generic subjects.** `(subject_type ∈ TENANT|USER, subject_key)`, resolved the same way the
    billing subject resolver already does.
@@ -51,13 +51,13 @@ and no neutral way for a domain to contribute a metric.
 
 A metric is identified by `namespace` + `key` (rendered `{namespace}.{key}`) and described by:
 
-| Field | Values | Purpose |
-| --- | --- | --- |
-| `namespace` | `catalog`, `blog`, `cms`, `webstore`, `ai`, `platform` | UI groups a dashboard per namespace |
-| `key` | `storage.bytes`, `objects`, `products`, `posts`, `tokens` | The measured thing |
-| `unit` | `BYTES · COUNT · DURATION_MS · CURRENCY_MINOR · RATIO` | Formatting / axis labelling |
-| `kind` | `COUNTER` (delta, SUM-able) · `GAUGE` (level, point-in-time) | Determines capture path |
-| `aggregation` | `SUM · LAST · MAX · PER_SEAT` | Reuse the existing `PlanMeteringConfig.AggregationType` |
+| Field         | Values                                                       | Purpose                                                 |
+| ------------- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| `namespace`   | `catalog`, `blog`, `cms`, `webstore`, `ai`, `platform`       | UI groups a dashboard per namespace                     |
+| `key`         | `storage.bytes`, `objects`, `products`, `posts`, `tokens`    | The measured thing                                      |
+| `unit`        | `BYTES · COUNT · DURATION_MS · CURRENCY_MINOR · RATIO`       | Formatting / axis labelling                             |
+| `kind`        | `COUNTER` (delta, SUM-able) · `GAUGE` (level, point-in-time) | Determines capture path                                 |
+| `aggregation` | `SUM · LAST · MAX · PER_SEAT`                                | Reuse the existing `PlanMeteringConfig.AggregationType` |
 
 Examples: `catalog.storage.bytes` (GAUGE/BYTES), `catalog.objects` (GAUGE/COUNT),
 `webstore.products` (GAUGE/COUNT), `blog.posts` (GAUGE/COUNT), `ai.tokens` (COUNTER/COUNT).
@@ -112,13 +112,13 @@ domain svc ──UsageReportedEvent──▶ iqkv.events ──▶ metering cons
 
 ## Serving the consumers
 
-| Consumer | Surface |
-| --- | --- |
-| **Graphs / diagrams** | `GET /usage/series?metric=&from=&to=&bucket=day` → bucketed deltas (bars) and levels (lines) |
-| **Gates** | `UsageGate.assertWithinQuota(subject, metric, requestedDelta)` reads `usage_current` + the allowance in `PlanEntitlement.meters`; returns 402 like `PlanMemberQuotaException` |
-| **Reports** | `GET /admin/usage/reports?...` aggregated by tenant / plan / metric / period; CSV & JSON export |
+| Consumer                   | Surface                                                                                                                                                                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Graphs / diagrams**      | `GET /usage/series?metric=&from=&to=&bucket=day` → bucketed deltas (bars) and levels (lines)                                                                                                                                                                        |
+| **Gates**                  | `UsageGate.assertWithinQuota(subject, metric, requestedDelta)` reads `usage_current` + the allowance in `PlanEntitlement.meters`; returns 402 like `PlanMemberQuotaException`                                                                                       |
+| **Reports**                | `GET /admin/usage/reports?...` aggregated by tenant / plan / metric / period; CSV & JSON export                                                                                                                                                                     |
 | **UI (domain dashboards)** | Extend the entitlements response with a `consumed` value per quota → the existing `useQuota` hook renders bars/gauges/rings. Group by `namespace` so the UI can present "webstore metrics", "blog metrics", "catalog metrics" clearly, interpreted in domain terms. |
-| **Billing (last)** | An adapter maps a metric to a gateway meter via `PlanMeteringConfig` → `ReportUsageCommand` → gateway |
+| **Billing (last)**         | An adapter maps a metric to a gateway meter via `PlanMeteringConfig` → `ReportUsageCommand` → gateway                                                                                                                                                               |
 
 ## Gates vs. existing entitlement logic
 
@@ -134,11 +134,11 @@ consumption:
 
 The metering layer is a **different axis** and must not duplicate any of this:
 
-| | Existing gate logic | Metering layer |
-| --- | --- | --- |
-| Question | *Is feature X allowed?* | *How much of metric M is consumed?* |
-| Nature | Boolean, plan-derived, static | Quantity, measured, dynamic |
-| Source of truth | plan catalog (`PlanEntitlement`) | `usage_event` / `usage_current` |
+|                 | Existing gate logic              | Metering layer                      |
+| --------------- | -------------------------------- | ----------------------------------- |
+| Question        | _Is feature X allowed?_          | _How much of metric M is consumed?_ |
+| Nature          | Boolean, plan-derived, static    | Quantity, measured, dynamic         |
+| Source of truth | plan catalog (`PlanEntitlement`) | `usage_event` / `usage_current`     |
 
 They compose, not compete. A metered capability needs **both**: feature included **and**
 consumed + requested ≤ quota.
@@ -158,23 +158,23 @@ So, two gate kinds — one existing, one new:
 
 ## Extending the entitlement model
 
-Metered caps need a home in the **declared-allowance** model, and the line between *model* and
-*enforcement* must stay clean.
+Metered caps need a home in the **declared-allowance** model, and the line between _model_ and
+_enforcement_ must stay clean.
 
 **Put the allowance in the shared model, typed.** Extend `PlanEntitlement` with a `meters` map,
-parallel to the existing boolean `features` map. It carries only the *key + allowance*
-(`unit`, `limit`, `period`); the metric's *definition* (`unit`/`kind`/`aggregation`) lives in the
+parallel to the existing boolean `features` map. It carries only the _key + allowance_
+(`unit`, `limit`, `period`); the metric's _definition_ (`unit`/`kind`/`aggregation`) lives in the
 neutral metric catalog, so billing never learns a domain:
 
 ```yaml
 entitlement:
   maxUsers: 5
   maxProjects: 3
-  features:            # boolean / display — unchanged
+  features: # boolean / display — unchanged
     priority_support: { title: "Priority Support", value: "false" }
-  meters:              # typed, enforced
+  meters: # typed, enforced
     catalog.storage.bytes: { unit: BYTES, limit: 10737418240, period: MONTH }
-    platform.api.calls:    { unit: COUNT, limit: 0,            period: MONTH }
+    platform.api.calls: { unit: COUNT, limit: 0, period: MONTH }
 ```
 
 This is documented in the plan-catalog example in
@@ -195,13 +195,13 @@ Why a typed `meters` map rather than reusing `features`:
   release.
 - Its `PlanResolver` is a **stale snapshot** (fetched at startup, refreshed roughly every 10 minutes,
   keeps last-known state on failure) — fine for "is feature X in the plan", wrong for "over quota
-  *now*".
+  _now_".
 - A meter gate needs **live consumption** and atomic read-modify-write (reservation); the guard is
   stateless and boolean and has no consumption source.
 - Publishing a usage dependency into that lib would force it on consumers that never meter.
 
-Rule: **the shared lib distributes *what a plan declares*; whoever owns the measured resource owns
-*enforcement*.** `PlanFeatureGuard` stays boolean-only; the usage gate lives in the metering layer
+Rule: **the shared lib distributes _what a plan declares_; whoever owns the measured resource owns
+_enforcement_.** `PlanFeatureGuard` stays boolean-only; the usage gate lives in the metering layer
 and pulls the allowance from the extended `PlanEntitlement`.
 
 ## Placement & decoupling
@@ -245,4 +245,27 @@ The core is **domain-agnostic and consumer-neutral**; billing is merely one of i
 4. **Gauge history** — snapshot cadence for smooth level-over-time charts.
 5. **Retention / partitioning** — ledger growth policy.
 6. **Granularity** — tenant-only first, user-level as a dimension from day one or later.
-7. **Reconciliation SPI shape** — request/response contract for domain-owned snapshots.
+7. ~~**Reconciliation SPI shape** — request/response contract for domain-owned snapshots.~~ (resolved — see below)
+
+### Resolved: reconciliation SPI shape
+
+The domain-owned snapshot contract is published in the shared producer library
+`foundation-usage-spi` (`com.iqkv.foundation.usage.spi`) as contracts only — no Spring beans. A
+domain service exposes it under its own `/api/v1/<domain>` prefix at the conventional path
+`UsageSnapshotProvider.PATH` (`/internal/usage/snapshot`); the metering layer pulls it over the
+platform's established internal-call convention (a named `RestTemplate` against
+`/api/v1/<service>/internal/...`, refreshed on a schedule — the same pattern as `PlanResolver`
+fetching `GET /api/v1/billing/internal/plans`).
+
+- `UsageSnapshotProvider.snapshot(UsageSnapshotRequest)` — the source-of-truth entry point.
+- `UsageSnapshotRequest(SubjectType subjectType, String subjectKey, List<String> metrics)` — an
+  empty `metrics` list means "all metrics the provider owns for this subject".
+- `UsageSnapshot(String metric, MetricUnit unit, long value, Instant observedAt)` — a single
+  measured level; `value ≥ 0`.
+- `UsageSnapshotResponse(List<UsageSnapshot> snapshots)` — an empty list means "nothing to
+  reconcile" and is a no-op.
+
+Reconciliation of gauges is therefore: the metering job enumerates registered metrics, calls each
+owning provider, and upserts the returned levels into `usage_current` (idempotent). The event-based
+`UsageReportedEvent` path remains the primary delta source; the snapshot path corrects drift and
+seeds levels that have no delta history.
