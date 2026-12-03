@@ -85,6 +85,40 @@ Two tables for Phase 1 — a ledger and a rollup. Nothing else until scale deman
 Rollup tables / monthly partitioning of the ledger are a deferred optimisation, added only when the
 `GROUP BY` gets slow.
 
+## Subject & tenant isolation
+
+Usage is isolated the same way the rest of billing is — a **shared `public` schema with
+application-layer scoping**, no row-level security and no schema-per-tenant (every existing billing
+table — `subscriptions`, `billing_settings`, `refunds`, `webhook_log` — already stores a scope column
+and filters on it). The scope column here is the **subject** rather than a bare `tenant_key`.
+
+**Scope columns.** Every `usage_event` / `usage_current` row carries `subject_type` + `subject_key`.
+In `MULTI_TENANT` mode the subject is `TENANT / {tenantKey}`, so `subject_key` **is** the tenant key;
+in `SINGLE_TENANT` mode it is `USER / {userId}` (per-seat). Resolution reuses
+`SubscriptionSubjectResolver`, so consumption is attributed exactly like subscriptions (principle 3).
+
+**Read path — isolation by construction.** The tenant is read **only from the signed JWT** claim,
+never from a path/query/header, and every read filters `subject_type = ? AND subject_key = ?`. Unlike
+the subscription endpoint — which accepts a `{tenantKey}` path variable and validates it against the
+JWT to reject cross-tenant access — the usage endpoints expose **no tenant path variable at all**, so
+there is no cross-tenant lookup surface to attack. The scoped reads are indexed: the ledger by
+`(subject_type, subject_key, metric, occurred_at)`, the totals by the primary key
+`(subject_type, subject_key, metric, window_key)`.
+
+**Ingest path — isolation by trust.** `UsageReportedEvent`s carry a producer-supplied subject that the
+layer trusts, exactly as it trusts gateway webhooks. The bus and its producers are internal; the trust
+boundary is the producer, not the request.
+
+**Reconciliation — a system-level job.** The gauge reconciliation enumerates all subjects across
+tenants (a trusted, input-free path) and scopes each snapshot request to the subject it is
+reconciling.
+
+**The catalog is global.** `usage_metric` is platform configuration, not tenant data.
+
+> Known limit: the paged report query accepts nullable subject filters, so a call with no subject
+> spans all tenants. Today's only caller always passes the JWT-derived subject; a future
+> platform-admin report that reuses it must require a subject explicitly.
+
 ## Flow
 
 ```
