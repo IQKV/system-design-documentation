@@ -233,7 +233,7 @@ const menuItems = [
   { label: t`Dashboard`, path: "/", icon: IconHome },
   { label: t`Team`, path: "/team", icon: IconUsers },
   { label: t`Billing`, path: "/billing", icon: IconCreditCard },
-  { label: t`Settings`, path: "/account/settings/general", icon: IconSettings },
+  { label: t`Settings`, path: "/settings/account/general", icon: IconSettings },
 ];
 ```
 

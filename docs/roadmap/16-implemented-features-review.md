@@ -488,7 +488,7 @@ Custom metrics: `cms_pages_total`, `cms_pages_published_total`, `cms_events_publ
 
 #### Routes
 
-`/sign-in` · `/signup` · `/forgot-password` · `/reset-password` · `/verify-email` · `/invite/:token` · `/create-organization` · `/` (dashboard) · `/team` · `/billing` · `/account/settings/general` · `/account/settings/security` · `/account/settings/organization` · `/account/settings/notifications` · `/unauthorized` · `/404` · `/500`
+`/sign-in` · `/signup` · `/forgot-password` · `/reset-password` · `/verify-email` · `/invite/:token` · `/create-organization` · `/` (dashboard) · `/team` · `/billing` · `/settings/account/general` · `/settings/account/security` · `/settings/account/organization` · `/settings/account/notifications` · `/unauthorized` · `/404` · `/500`
 
 ---
 

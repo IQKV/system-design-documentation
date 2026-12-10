@@ -578,7 +578,7 @@ export { APP_TITLE, ADMIN_TITLE } from "./constants";
 | Route                      | Title segments (leaf → section)               | Rendered title                                      |
 | -------------------------- | --------------------------------------------- | --------------------------------------------------- |
 | `/`                        | `["Dashboard"]`                               | `Dashboard \| IQKV`                                 |
-| `/account/settings`        | `["Settings", "Account"]`                     | `Settings \| Account \| IQKV`                       |
+| `/settings/account`        | `["Settings", "Account"]`                     | `Settings \| Account \| IQKV`                       |
 | `/account/profile`         | `["Profile", "Account"]`                      | `Profile \| Account \| IQKV`                        |
 | `/account/billing`         | `["Billing", "Account"]`                      | `Billing \| Account \| IQKV`                        |
 | `/account/members`         | `["Members", "Account"]`                      | `Members \| Account \| IQKV`                        |
