@@ -29,15 +29,15 @@
 
 #### Multi-tenancy
 
-| Feature                     | Detail                                                                                                                    |
+| Feature | Detail |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Multi-tenant mode           | Each signup creates a new tenant; user gets `TENANT_OWNER` authority                                                      |
-| Single-tenant mode          | Signup joins the pre-provisioned default tenant with `MEMBER` authority; no tenant creation                               |
-| Per-tenant schema isolation | PostgreSQL schema-per-tenant (`t_{tenantKey}`); `MyBatisSchemaInterceptor` sets `search_path` per request                 |
-| Tenant provisioning         | Async via RabbitMQ; `TenantProvisioningConsumer` runs Liquibase migrations, sets `ACTIVE`, publishes `tenant.provisioned` |
-| Tenant lifecycle            | Status transitions: `PROVISIONING → ACTIVE ↔ SUSPENDED → DELETED`; `PROVISIONING_FAILED` with retry                       |
-| Stuck tenant reaper         | ShedLock-guarded job every 5 min; marks stuck `PROVISIONING` tenants as `PROVISIONING_FAILED`                             |
-| Platform rollout mode       | `ROLLOUT_MODE` env var (`MULTI_TENANT`                                                                                    | `SINGLE_TENANT`); validated at startup; published via `/actuator/info` |
+| Multi-tenant mode | Each signup creates a new tenant; user gets `TENANT_OWNER` authority |
+| Single-tenant mode | Signup joins the pre-provisioned default tenant with `MEMBER` authority; no tenant creation |
+| Per-tenant schema isolation | PostgreSQL schema-per-tenant (`t_{tenantKey}`); `MyBatisSchemaInterceptor` sets `search_path` per request |
+| Tenant provisioning | Async via RabbitMQ; `TenantProvisioningConsumer` runs Liquibase migrations, sets `ACTIVE`, publishes `tenant.provisioned` |
+| Tenant lifecycle | Status transitions: `PROVISIONING → ACTIVE ↔ SUSPENDED → DELETED`; `PROVISIONING_FAILED` with retry |
+| Stuck tenant reaper | ShedLock-guarded job every 5 min; marks stuck `PROVISIONING` tenants as `PROVISIONING_FAILED` |
+| Platform rollout mode | `ROLLOUT_MODE` env var (`MULTI_TENANT` | `SINGLE_TENANT`); validated at startup; published via `/actuator/info` |
 
 #### User Management
 

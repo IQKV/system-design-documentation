@@ -969,7 +969,7 @@ iqkv:
 iqkv:
   payment:
     gateway:
-      type: ${PAYMENT_GATEWAY_TYPE:STRIPE}    # STRIPE | LEMON_SQUEEZY
+      type: ${PAYMENT_GATEWAY_TYPE:STRIPE} # STRIPE | LEMON_SQUEEZY
 
   stripe:
     secret-key: ${STRIPE_SECRET_KEY:sk_test_placeholder}
@@ -984,11 +984,11 @@ iqkv:
 
   billing:
     default-contact-email: ${DEFAULT_BILLING_EMAIL:}
-    plan-catalog:           # renamed from billing.stripe.schema
+    plan-catalog: # renamed from billing.stripe.schema
       products:
         my-plan:
           planCode: "my-plan"
-          externalVariantId: ""   # LS only — set to LS variant ID before deploying with LS
+          externalVariantId: "" # LS only — set to LS variant ID before deploying with LS
 ```
 
 ### 10.7 `gateway/event/GatewayWebhookEvent.java` — add `gatewayType()` default method
