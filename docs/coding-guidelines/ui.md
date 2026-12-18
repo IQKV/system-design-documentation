@@ -1,6 +1,6 @@
 # UI Coding Guidelines
 
-> Consolidated reference for building UI code across `app.iqkv.site` and `admin.iqkv.site`.
+> Consolidated reference for building UI code across `app.demo.iqkv.com` and `admin.demo.iqkv.com`.
 > Both projects share identical conventions. Follow this document as the single source of truth.
 
 ---
@@ -573,7 +573,7 @@ export { usePageTitle } from "./use-page-title";
 export { APP_TITLE, ADMIN_TITLE } from "./constants";
 ```
 
-### Title Map — Tenant App (`app.iqkv.site`)
+### Title Map — Tenant App (`app.demo.iqkv.com`)
 
 | Route                      | Title segments (leaf → section)               | Rendered title                                      |
 | -------------------------- | --------------------------------------------- | --------------------------------------------------- |

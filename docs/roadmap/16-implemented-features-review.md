@@ -10,7 +10,7 @@
 
 **Services:** 5 core microservices + 3 frontend applications + 2 shared libraries
 **Tech stack:** Java 25 / Spring Boot 4.2 · React 19 · TypeScript 6 · PostgreSQL 17 · RabbitMQ · MinIO · Redis
-**Live demo:** [iqkv.site](https://iqkv.site) · Tenant app: [app.iqkv.site](https://app.iqkv.site) · Admin: [admin.iqkv.site](https://admin.iqkv.site) · API docs: [api.iqkv.site/swagger-ui.html](https://api.iqkv.site/swagger-ui.html)
+**Live demo:** [iqkv.site](https://iqkv.site) · Tenant app: [app.demo.iqkv.com](https://app.demo.iqkv.com) · Admin: [admin.demo.iqkv.com](https://admin.demo.iqkv.com) · API docs: [api.iqkv.site/swagger-ui.html](https://api.iqkv.site/swagger-ui.html)
 
 ---
 
