@@ -366,8 +366,6 @@ iqkv:
     schema-prefix: t_ # Prefix for tenant schemas
     default-schema: public # Default schema for shared data
     provisioning-timeout: PT10M # Timeout for tenant provisioning
-    default-tenant-key: platform
-    default-tenant-name: ${DEFAULT_TENANT_NAME:Acme Corp.}
   liquibase:
     system-change-log: db/changelog/system/db.changelog-master.xml
     tenant-change-log: db/changelog/tenant/master.xml
@@ -383,8 +381,6 @@ Gateway-specific tenancy settings:
 iqkv:
   platform:
     rollout-mode: ${ROLLOUT_MODE:MULTI_TENANT}
-  tenancy:
-    default-tenant-key: platform
   iam:
     service-url: ${IAM_SERVICE_URL:http://foundation-iam-service:8080}
 ```
